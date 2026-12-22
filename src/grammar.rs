@@ -313,6 +313,7 @@ mod test {
             "[foo]",
             "@root/a/b",
             "nullable",
+            ".",
         ];
         for i in &s {
             assert_rule_match!(Rule::path, i);

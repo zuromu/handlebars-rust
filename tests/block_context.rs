@@ -48,6 +48,26 @@ fn test_singular_and_pair_block_params() {
 }
 
 #[test]
+fn test_each_current_context_dot() {
+    let hbs = Handlebars::new();
+
+    let data = json!([
+        {"value": 11},
+        {"value": 22},
+    ]);
+
+    // `.` refers to the current context, the same as `this`.
+    let template = "{{#each .}}{{value}};{{/each}}";
+    hbs.assert_render_template(template, &data, "11;22;");
+}
+
+#[test]
+fn test_current_context_dot_expression() {
+    let hbs = Handlebars::new();
+    hbs.assert_render_template("{{.}}", &json!("hello"), "hello");
+}
+
+#[test]
 fn test_nested_each() {
     let hbs = Handlebars::new();
 
